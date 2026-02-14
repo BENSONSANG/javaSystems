@@ -1,0 +1,180 @@
+import java.util.ArrayList;
+import java.util.Scanner;
+
+public class BankingSystem {
+    private static ArrayList<BankAccount> accounts = new ArrayList<>();
+    private static Scanner scanner = new Scanner(System.in);
+    private static int accountCounter = 1000; // Starting account number
+
+    public static void main(String[] args) {
+        System.out.println("=== Welcome to Simple Banking System ===");
+        
+        while (true) {
+            System.out.println("\nMain Menu:");
+            System.out.println("1. Create New Account");
+            System.out.println("2. Login to Existing Account");
+            System.out.println("3. Exit");
+            System.out.print("Enter your choice: ");
+            
+            int choice = scanner.nextInt();
+            scanner.nextLine(); // Consume newline
+            
+            switch (choice) {
+                case 1:
+                    createNewAccount();
+                    break;
+                case 2:
+                    loginToAccount();
+                    break;
+                case 3:
+                    System.out.println("Thank you for using our banking system!");
+                    System.exit(0);
+                default:
+                    System.out.println("Invalid choice. Please try again.");
+            }
+        }
+    }
+
+    private static void createNewAccount() {
+        System.out.println("\n=== Create New Account ===");
+        
+        // Generate unique account number
+        String accountNumber = "ACCT" + (++accountCounter);
+        System.out.println("Your new account number: " + accountNumber);
+        
+        System.out.print("Enter account holder name: ");
+        String accountName = scanner.nextLine();
+        
+        System.out.print("Enter initial deposit amount: $");
+        double initialBalance = scanner.nextDouble();
+        scanner.nextLine(); // Consume newline
+        
+        if (initialBalance < 0) {
+            System.out.println("Error: Initial deposit cannot be negative");
+            return;
+        }
+        
+        BankAccount newAccount = new BankAccount(accountNumber, accountName, initialBalance);
+        accounts.add(newAccount);
+        
+        System.out.println("\nAccount created successfully!");
+        System.out.println("Account Number: " + accountNumber);
+        System.out.println("Account Name: " + accountName);
+        System.out.println("Initial Balance: $" + initialBalance);
+    }
+
+    private static void loginToAccount() {
+        System.out.println("\n=== Account Login ===");
+        
+        if (accounts.isEmpty()) {
+            System.out.println("No accounts exist. Please create an account first.");
+            return;
+        }
+        
+        System.out.print("Enter your account number: ");
+        String accountNumber = scanner.nextLine();
+        
+        boolean found = false;
+        for (BankAccount account : accounts) {
+            if (account.getAccountNumber().equals(accountNumber)) {
+                found = true;
+                accountOperations(account);
+                break;
+            }
+        }
+        
+        if (!found) {
+            System.out.println("Account not found. Please check your account number.");
+        }
+    }
+
+    private static void accountOperations(BankAccount account) {
+        while (true) {
+            System.out.println("\nAccount: " + account.getAccountNumber());
+            System.out.println("1. Deposit");
+            System.out.println("2. Withdraw");
+            System.out.println("3. Check Balance");
+            System.out.println("4. View Account Details");
+            System.out.println("5. Logout");
+            System.out.print("Enter your choice: ");
+            
+            int choice = scanner.nextInt();
+            scanner.nextLine(); // Consume newline
+            
+            switch (choice) {
+                case 1:
+                    System.out.print("Enter deposit amount: $");
+                    double depositAmount = scanner.nextDouble();
+                    account.deposit(depositAmount);
+                    break;
+                case 2:
+                    System.out.print("Enter withdrawal amount: $");
+                    double withdrawAmount = scanner.nextDouble();
+                    account.withdraw(withdrawAmount);
+                    break;
+                case 3:
+                    System.out.println("Current Balance: $" + account.getBalance());
+                    break;
+                case 4:
+                    account.displayAccountDetails();
+                    break;
+                case 5:
+                    System.out.println("Logging out...");
+                    return;
+                default:
+                    System.out.println("Invalid choice. Please try again.");
+            }
+        }
+    }
+}
+
+class BankAccount {
+    private String accountNumber;
+    private String accountHolderName;
+    private double balance;
+
+    public BankAccount(String accountNumber, String accountHolderName, double balance) {
+        this.accountNumber = accountNumber;
+        this.accountHolderName = accountHolderName;
+        this.balance = balance;
+    }
+
+    public void deposit(double amount) {
+        if (amount > 0) {
+            balance += amount;
+            System.out.println("Deposited $" + amount + " successfully.");
+            System.out.println("New balance: $" + balance);
+        } else {
+            System.out.println("Invalid deposit amount.");
+        }
+    }
+
+    public void withdraw(double amount) {
+        if (amount > 0) {
+            if (balance >= amount) {
+                balance -= amount;
+                System.out.println("Withdrew $" + amount + " successfully.");
+                System.out.println("New balance: $" + balance);
+            } else {
+                System.out.println("Insufficient funds. Current balance: $" + balance);
+            }
+        } else {
+            System.out.println("Invalid withdrawal amount.");
+        }
+    }
+
+    public void displayAccountDetails() {
+        System.out.println("\nAccount Details:");
+        System.out.println("Account Number: " + accountNumber);
+        System.out.println("Account Holder: " + accountHolderName);
+        System.out.println("Balance: $" + balance);
+    }
+
+    public String getAccountNumber() {
+        return accountNumber;
+    }
+
+    public double getBalance() {
+        return balance;
+    }
+}

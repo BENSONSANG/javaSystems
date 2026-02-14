@@ -1,0 +1,117 @@
+// Superclass
+class Employee {
+    private String name;
+    private String id;
+    private double basicSalary;
+
+    // Constructor
+    public Employee(String name, String id, double basicSalary) {
+        this.name = name;
+        this.id = id;
+        this.basicSalary = basicSalary;
+    }
+
+    // Getters and Setters
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public String getId() {
+        return id;
+    }
+
+    public void setId(String id) {
+        this.id = id;
+    }
+
+    public double getBasicSalary() {
+        return basicSalary;
+    }
+
+    public void setBasicSalary(double basicSalary) {
+        this.basicSalary = basicSalary;
+    }
+
+    // Method to calculate total salary
+    public double calculateSalary() {
+        return basicSalary;
+    }
+}
+
+// Derived class for Senior Employees
+class SeniorEmployee extends Employee {
+    private double bonus;
+
+    // Constructor
+    public SeniorEmployee(String name, String id, double basicSalary, double bonus) {
+        super(name, id, basicSalary);
+        this.bonus = bonus;
+    }
+
+    // Getters and Setters
+    public double getBonus() {
+        return bonus;
+    }
+
+    public void setBonus(double bonus) {
+        this.bonus = bonus;
+    }
+
+    // Overriding calculateSalary method
+    @Override
+    public double calculateSalary() {
+        return getBasicSalary() + bonus;
+    }
+}
+
+// Derived class for Developers
+class Developer extends Employee {
+    private String project;
+
+    // Constructor
+    public Developer(String name, String id, double basicSalary, String project) {
+        super(name, id, basicSalary);
+        this.project = project;
+    }
+
+    // Getters and Setters
+    public String getProject() {
+        return project;
+    }
+
+    public void setProject(String project) {
+        this.project = project;
+    }
+
+    // Overriding calculateSalary method
+    @Override
+    public double calculateSalary() {
+        return getBasicSalary(); // Assuming no additional bonuses for developers
+    }
+}
+
+// Main class to test the implementation
+ class EmployeeManagementSystem {
+    public static void main(String[] args) {
+        // Creating instances of Employee, SeniorEmployee, and Developer
+        Employee emp1 = new Employee("John Doe", "E001", 50000);
+        SeniorEmployee seniorEmp = new SeniorEmployee("Jane Smith", "E002", 70000, 10000);
+        Developer dev = new Developer("Alice Johnson", "E003", 60000, "Project A");
+
+        // Displaying salaries
+        System.out.println(emp1.getName() + "'s Total Salary: $" + emp1.calculateSalary());
+        System.out.println(seniorEmp.getName() + "'s Total Salary: $" + seniorEmp.calculateSalary());
+        System.out.println(dev.getName() + "'s Total Salary: $" + dev.calculateSalary());
+
+        // Demonstrating polymorphism
+        Employee[] employees = {emp1, seniorEmp, dev};
+        System.out.println("\nEmployee Salary Details:");
+        for (Employee employee : employees) {
+            System.out.println(employee.getName() + "'s Total Salary: $" + employee.calculateSalary());
+        }
+    }
+}

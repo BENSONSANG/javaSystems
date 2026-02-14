@@ -1,0 +1,63 @@
+public class BankAccount {
+    private String accountNumber;
+    private String accountName;
+    private double balance;
+
+    // Constructor to initialize the account
+    public BankAccount(String accountNumber, String accountName, double initialBalance) {
+        this.accountNumber = accountNumber;
+        this.accountName = accountName;
+        this.balance = initialBalance;
+    }
+
+    // Method to deposit money
+    public void deposit(double amount) {
+        if (amount > 0) {
+            balance += amount;
+            System.out.println("Deposited: $" + amount);
+            System.out.println("New balance: $" + balance);
+        } else {
+            System.out.println("Deposit amount must be positive");
+        }
+    }
+
+    // Method to withdraw money
+    public void withdraw(double amount) {
+        if (amount > 0) {
+            if (balance >= amount) {
+                balance -= amount;
+                System.out.println("Withdrawn: $" + amount);
+                System.out.println("New balance: $" + balance);
+            } else {
+                System.out.println("Insufficient funds for withdrawal");
+            }
+        } else {
+            System.out.println("Withdrawal amount must be positive");
+        }
+    }
+
+    // Method to display account information
+    public void displayAccountInfo() {
+        System.out.println("\nAccount Information:");
+        System.out.println("Account Number: " + accountNumber);
+        System.out.println("Account Name: " + accountName);
+        System.out.println("Balance: $" + balance);
+    }
+
+    // Main method to test the BankAccount class
+    public static void main(String[] args) {
+        // Create a new bank account
+        BankAccount myAccount = new BankAccount("123456789", "John Doe", 1000.00);
+        
+        // Display initial account info
+        myAccount.displayAccountInfo();
+        
+        // Perform transactions
+        myAccount.deposit(500.00);
+        myAccount.withdraw(200.00);
+        myAccount.withdraw(1500.00); // This should fail due to insufficient funds
+        
+        // Display final account info
+        myAccount.displayAccountInfo();
+    }
+}
